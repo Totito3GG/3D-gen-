@@ -1,0 +1,10 @@
+# Partie A : valeurs de départ, à ajuster
+classes: [chair, table, sofa]
+max_objects: 2000
+num_points: 1024
+latent_dim: 128
+batch_size: 32
+learning_rate: 0.001
+epochs: 200
+kl_weight: 0.001
+seed: 42
