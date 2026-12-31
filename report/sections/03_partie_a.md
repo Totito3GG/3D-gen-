@@ -4,7 +4,7 @@
 
 Chaque objet est un nuage de 1 024 points. Le modèle est un **auto-encodeur variationnel conditionnel** (VAE). L'encodeur applique les mêmes couches à chaque point (3 → 64 → 128 → 256), puis garde le maximum sur tous les points : le résultat ne dépend donc pas de leur ordre. Il produit la moyenne et la variance d'un vecteur latent de 128 valeurs. Le décodeur, trois couches denses, transforme ce vecteur en 1 024 points. La classe demandée est donnée à l'encodeur et au décodeur sous forme d'un petit vecteur appris.
 
-La perte additionne deux termes. La **distance de Chamfer** compare deux nuages : pour chaque point, on cherche le plus proche dans l'autre nuage. Le **terme KL** rapproche l'espace latent d'une loi normale, ce qui permet ensuite d'y tirer un vecteur au hasard. Son poids monte progressivement jusqu'à 0,0001.
+La perte additionne deux termes. La **distance de Chamfer** compare deux nuages : pour chaque point, on cherche le plus proche dans l'autre nuage. Le **terme KL** rapproche l'espace latent de N(0, I), où l'on tire ensuite z pour générer. Son poids β, comme dans un β-VAE, monte jusqu'à 0,0001. Le tirage reste dérivable grâce à la *reparameterization trick* : z = μ + σε, avec ε tiré dans N(0, I).
 
 La **baseline** est le même réseau, sans terme KL. Pour générer, on calcule la moyenne et la covariance des vecteurs latents de chaque classe, puis on tire dans cette gaussienne. Les deux modèles sont entraînés 200 époques, par lots de 32, avec Adam (pas de 0,001) et la graine 42, sur un GPU T4.
 

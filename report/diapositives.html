@@ -11,7 +11,7 @@
 <section><h2>Partie A : formes générées et mesures</h2><img src="{{img_a}}">{{table_a}}<p>La baseline reconstruit mieux ; le VAE génère des formes un peu plus proches des vrais objets.</p></section>
 
 <section><h2>COLMAP place {{c.colmap.photos_placees}} images sur {{c.colmap.photos_total}}</h2><div class="deux">
-<div><ul><li>Objet : {{e.objet}}, mat et immobile</li><li>{{c.colmap.par_source.photo}} photos et {{c.colmap.par_source.video}} images de vidéo, tout autour de l'objet</li><li>COLMAP associe des points communs, puis en déduit la position de chaque image</li><li>Erreur moyenne : {{c.colmap.erreur_reprojection_px|.2f}} pixel</li><li>{{c.vues_test}} vues gardées pour le test</li></ul></div>
+<div><ul><li>Objet : {{e.objet}}, mat et riche en détails</li><li>{{c.colmap.par_source.photo}} photos et {{c.colmap.par_source.video}} images de vidéo, tout autour de l'objet</li><li>COLMAP associe des points communs, puis en déduit la position de chaque image</li><li>Erreur moyenne : {{c.colmap.erreur_reprojection_px|.2f}} pixel</li><li>{{c.vues_test}} vues gardées pour le test</li></ul></div>
 <img src="{{dir_b}}/cameras.png"></div></section>
 
 <section><h2>{{b.original.nb_gaussiennes}} gaussiennes reproduisent la scène</h2><img src="{{dir_b}}/comparaison.png">
