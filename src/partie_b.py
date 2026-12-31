@@ -102,6 +102,26 @@ def repere(vues):
     return centre, haut, float(dist), float(elev)
 
 
+def isoler(ply, vues, sortie, rayon):
+    """Copie le PLY en ne gardant que la boule centree sur l'objet ; renvoie son centre. rayon : en distances mediane camera-centre.
+
+    Sert a la demo : le decor lointain est mal reconstruit, cache parfois l'objet et montre un lieu prive.
+    """
+    raw = Path(ply).read_bytes()
+    fin = raw.index(b"end_header\n") + len(b"end_header\n")
+    head = raw[:fin].decode()
+    ligne = next(l for l in head.splitlines() if l.startswith("element vertex"))
+    n = int(ligne.split()[2])
+    a = np.frombuffer(raw, "<f4", offset=fin).reshape(n, -1)
+    xyz = lire_ply(ply)["xyz"].numpy()
+    centre, _, dist, _ = repere(vues)
+    for _ in range(20):  # les cameras ne visent pas exactement l'objet : on suit la zone la plus dense
+        centre = np.median(xyz[np.linalg.norm(xyz - centre, axis=1) < .4 * dist], 0)
+    garde = (np.linalg.norm(xyz - centre, axis=1) < rayon * dist) & (np.exp(lire_ply(ply)["scale"].numpy()).max(1) < .15 * dist)
+    Path(sortie).write_bytes(head.replace(ligne, f"element vertex {garde.sum()}").encode() + a[garde].tobytes())
+    return centre.astype(float)
+
+
 # ---------- compression (splat-transform) ----------
 
 def outil():
@@ -233,10 +253,11 @@ def figure_cameras(train, test, xyz, sortie):
 
 
 @torch.no_grad()
-def orbite(g, vues, bg, moteur, fichier, duree=12, ips=30, taille=None):
+def orbite(g, vues, bg, moteur, fichier, duree=12, ips=30, taille=None, cible=None):
     """Video d'un tour complet autour de l'objet."""
     import imageio_ffmpeg
     centre, haut, dist, elev = repere(vues)
+    centre = centre if cible is None else cible
     (_, _, K, W, H), im = vues[0]
     s = (taille or W) / W
     W2, H2 = int(W * s) // 16 * 16, int(H * s) // 16 * 16
@@ -259,10 +280,11 @@ def orbite(g, vues, bg, moteur, fichier, duree=12, ips=30, taille=None):
 
 # ---------- page HTML ----------
 
-def page_html(ply, vues, sortie, travail, bg):
+def page_html(ply, vues, sortie, travail, bg, cible=None):
     """Visionneuse autonome, objet centre et redresse, camera de depart a la place du photographe."""
     from .common import save_json
     centre, (x, y, z), dist, elev = repere(vues)
+    centre = centre if cible is None else cible
     # deux rotations simples amenent le haut de la scene sur -y (convention des PLY 3DGS)
     # splat-transform agit dans le repere du moteur, tourne de 180 deg autour de z par rapport au PLY :
     # les composantes x et y des translations et l'angle autour de x changent donc de signe

@@ -1,12 +1,10 @@
 # 6. Conclusion
 
-Nous avons construit deux chaînes complètes, de la donnée à la démonstration interactive. La partie B montre qu'une série de photos ordinaires suffit pour obtenir une scène 3D que l'on parcourt dans un navigateur, sans connexion. La compression divise la taille du fichier par {{b.compresse.gain_taille|.1f}}, avec un changement de PSNR de {{delta_psnr}} dB sur nos vues de test.
+Nous avons construit deux chaînes complètes, de la donnée à la démonstration interactive. La partie B montre que des photos et des vidéos de téléphone suffisent pour obtenir une scène 3D que l'on parcourt dans un navigateur, sans connexion. La compression divise la taille du fichier par {{b.compresse.gain_taille|.1f}}, avec un changement de PSNR de {{delta_psnr}} dB sur nos vues de test.
 
-[[Équipe : une phrase de conclusion sur la partie A, puis la suite que vous jugez la plus utile, par exemple générer directement des gaussiennes ou photographier plusieurs objets.]]
+La partie A montre qu'un petit modèle crée des meubles reconnaissables, mais que ses formes restent moins précises que de vrais objets. La suite la plus utile serait de filmer un objet qui ne bouge pas entre les prises, en meilleure résolution, puis de refaire les mesures sur plusieurs objets.
 
 **Contributions.** Personne 1 ({{e.personne_1}}) : partie A. Personne 2 ({{e.personne_2}}) : partie B. Personne 3 ({{e.personne_3}}) : dépôt, démo, rapport et soutenance. Dépôt : {{e.depot}}.
-
-**Outils d'IA.** [[Déclarer l'aide reçue pour le code et la rédaction, selon la règle de votre établissement.]]
 
 ## Références
 

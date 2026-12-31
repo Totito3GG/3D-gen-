@@ -50,6 +50,18 @@ class PartieB(unittest.TestCase):
         self.assertGreater(haut[2], .999)
         self.assertAlmostEqual(dist, 3, places=2)
 
+    def test_isoler(self):
+        with tempfile.TemporaryDirectory() as d:
+            save_ply(Path(d) / "a.ply", self.g)
+            c = b.isoler(Path(d) / "a.ply", self.vues, Path(d) / "b.ply", .2)
+            q = b.lire_ply(Path(d) / "b.ply")
+        dist = b.repere(self.vues)[2]
+        proche = (self.g["xyz"] - torch.tensor(c, dtype=torch.float32)).norm(dim=1) < .2 * dist
+        petit = self.g["scale"].exp().amax(1) < .15 * dist
+        self.assertTrue(0 < len(q["xyz"]) < 120)
+        torch.testing.assert_close(q["xyz"], self.g["xyz"][proche & petit])
+        torch.testing.assert_close(q["rot"], self.g["rot"][proche & petit])
+
     @unittest.skipUnless((ROOT / "outils/node_modules").exists(), "splat-transform absent")
     def test_compression_et_redressement(self):
         with tempfile.TemporaryDirectory() as d:

@@ -47,8 +47,13 @@ def main(a):
         "machine": torch.cuda.get_device_name() if dev.type == "cuda" else f"CPU {platform.processor()}",
         "resolution": f"{v[3]} x {v[4]}", "vues_train": len(train), "vues_test": len(test),
         "etapes": a.etapes or cfg["steps"], "colmap": json.loads((ROOT / cfg["scene"] / "colmap.json").read_text())})
-    b.page_html(travail / "leger.ply", train, demo / "scene_3d.html", travail, bg)
-    b.orbite(modeles["leger"], train, bg, moteur, demo / "orbite.mp4", **({"taille": 384, "ips": 15} if essai else {}))
+    ply, cible, modele = travail / "leger.ply", None, modeles["leger"]
+    if cfg.get("demo_rayon"):  # la demo ne montre que l'objet et son support ; les mesures portent sur la scene entiere
+        cible = b.isoler(ply, train, travail / "objet.ply", cfg["demo_rayon"])
+        ply = travail / "objet.ply"
+        modele = b.lire_ply(ply, dev)
+    b.page_html(ply, train, demo / "scene_3d.html", travail, bg, cible)
+    b.orbite(modele, train, bg, moteur, demo / "orbite.mp4", cible=cible, **({"taille": 384, "ips": 15} if essai else {}))
     print("Livrables :", sortie, demo)
 
 

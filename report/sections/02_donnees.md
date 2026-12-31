@@ -8,9 +8,11 @@ Nous gardons au plus 550 objets par classe pour l'entraînement : 550 chaises, 3
 
 ## 2.2 Nos photographies
 
-L'objet photographié est {{e.objet}}. Il a été choisi parce qu'il est immobile, mat et riche en détails : les surfaces brillantes, transparentes ou unies trompent la recherche de points communs entre les images. Il est posé sur des feuilles imprimées, qui donnent à COLMAP des repères au sol. Les images ont été prises avec {{e.telephone}}. C'est le photographe qui tourne, jamais l'objet.
+L'objet photographié est {{e.objet}}. Il a été choisi parce qu'il est immobile, mat et riche en détails : les surfaces brillantes, transparentes ou unies trompent la recherche de points communs entre les images. Il est posé sur des feuilles imprimées, qui donnent à COLMAP des repères au sol. Les images ont été prises avec {{e.telephone}}. C'est le photographe qui tourne autour de l'objet.
 
 Le jeu réunit {{c.colmap.par_source.photo}} photos (1 200 × 1 600 pixels) et {{c.colmap.par_source.video}} images tirées de deux courtes vidéos du même objet (464 × 832 pixels). Chaque vidéo est découpée en tranches de même durée et un script garde l'image la plus nette de chaque tranche. Les vidéos ont été compressées par la messagerie qui a servi à les transférer : elles sont donc moins détaillées que les photos.
+
+Nous avions 18 photos au départ. Un premier entraînement montrait l'ours en double sur certaines vues. En comptant les points communs à chaque photo et aux vidéos, nous avons constaté que l'ours ou les feuilles avaient bougé entre les prises de vue pour 13 photos, ou qu'aucun point commun ne permettait de le vérifier. Nous les avons écartées sur ce critère, puis nous avons tout recalculé.
 
 Après COLMAP, toutes les images sont recadrées et ramenées à une même caméra. Les fichiers utilisés ne contiennent pas de position GPS.
 

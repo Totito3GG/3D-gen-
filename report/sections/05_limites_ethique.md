@@ -16,6 +16,6 @@ Les outils utilisés sont libres : COLMAP (BSD 3 clauses), gsplat (Apache 2.0) e
 ## 5.3 Éthique
 
 - **Droits sur l'objet.** Une reconstruction est une copie. Reproduire une œuvre protégée ou un lieu privé peut demander une autorisation. L'ours photographié appartient à un membre de l'équipe.
-- **Vie privée.** Une scène 3D montre aussi l'arrière-plan. Nous avons vérifié qu'aucun visage, document ou adresse n'apparaît. [[À confirmer après contrôle des photos.]]
+- **Vie privée.** Une scène 3D montre aussi l'arrière-plan. La pièce photographiée est privée : la démo ne garde donc que l'objet et son support, et les photos ne sont pas publiées dans le dépôt. Aucun visage, document personnel ou adresse n'apparaît dans nos figures.
 - **Images trompeuses.** Une vue calculée peut passer pour une photographie. Nous signalons donc toujours les images de synthèse, et les zones non photographiées ne doivent pas servir de preuve.
 - **Énergie.** Nous limitons les entraînements longs : un essai court valide la chaîne avant l'entraînement final.

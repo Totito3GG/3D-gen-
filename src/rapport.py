@@ -122,7 +122,7 @@ def main():
     essai = ctx["essai"] or any(trous)
     noms = " · ".join(remplir(n, ctx) for n in ctx["noms"])
     avis = "<p class='essai'>Version de travail : des résultats d'essai (images simulées) ou des textes à compléter sont encore présents.</p>" if essai else ""
-    en_pdf(f"<div class='tete'><b>Génération et reconstruction 3D</b>Projet 6, IA générative visuelle<br>{noms}<br>2 janvier 2027</div>{avis}{corps}",
+    en_pdf(f"<div class='tete'><b>Génération et reconstruction 3D</b>Projet 6, IA générative visuelle · EMSI<br>{noms}<br>2 janvier 2027</div>{avis}{corps}",
            CSS_RAPPORT, ROOT / "report" / ("rapport_essai.pdf" if essai else "rapport_final.pdf"))
     n = iter(range(1, 100))
     marque = "<span class='essai'>Version d'essai</span>" if essai else ""
