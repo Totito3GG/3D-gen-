@@ -1,0 +1,28 @@
+<section class="titre"><h1>Génération et reconstruction 3D</h1><p>Projet 6, IA générative visuelle</p>
+<p class="noms">{{equipe}}</p><p>Soutenance du 2 janvier 2027</p></section>
+
+<section><h2>Deux façons d'obtenir de la 3D</h2><div class="deux">
+<div><h3>A. Inventer</h3><p>Apprendre à partir d'exemples, puis créer de nouvelles chaises, tables et canapés.</p><img class="vig" src="{{img_a}}"></div>
+<div><h3>B. Reproduire</h3><p>Partir de photos d'un objet réel et reconstruire une scène que l'on peut parcourir.</p><img class="vig" src="{{dir_b}}/comparaison.png"></div></div>
+<p class="bas">Contraintes : moins de 12 Go de mémoire GPU, expériences refaisables.</p></section>
+
+<section><h2>Partie A : la méthode</h2><div class="deux"><div><ul><li>Chaque objet : 1 024 points, 3 classes de ModelNet10</li><li>VAE conditionnel : on choisit la classe, on tire un vecteur au hasard, on décode</li><li>Baseline : même réseau sans terme KL, puis tirage gaussien par classe</li><li>200 époques, mêmes réglages, mêmes objets de test</li></ul></div><img src="{{dir_a}}/courbes_entrainement.png"></div></section>
+
+<section><h2>Partie A : formes générées et mesures</h2><img src="{{img_a}}">{{table_a}}<p>La baseline reconstruit mieux ; le VAE génère des formes un peu plus proches des vrais objets.</p></section>
+
+<section><h2>COLMAP place {{c.colmap.photos_placees}} photos sur {{c.colmap.photos_total}}</h2><div class="deux">
+<div><ul><li>Objet : {{e.objet}}, mat et immobile</li><li>Trois tours : bas, moyen, haut</li><li>COLMAP associe des points communs, puis en déduit la position de chaque photo</li><li>Erreur moyenne : {{c.colmap.erreur_reprojection_px|.2f}} pixel</li><li>{{c.vues_test}} vues gardées pour le test</li></ul></div>
+<img src="{{dir_b}}/cameras.png"></div></section>
+
+<section><h2>{{b.original.nb_gaussiennes}} gaussiennes reproduisent la scène</h2><img src="{{dir_b}}/comparaison.png">
+<p>Vues jamais utilisées à l'entraînement : PSNR {{b.original.psnr|.1f}} dB, SSIM {{b.original.ssim|.3f}}.</p></section>
+
+<section><h2>Un fichier {{b.compresse.gain_taille|.1f}} fois plus petit</h2><div class="deux large"><div>{{table_b}}</div><img src="{{fig_b}}"></div>
+<p>PSNR : {{b.original.psnr|.2f}} dB avant compression, {{b.compresse.psnr|.2f}} dB après.</p></section>
+
+<section class="titre"><h1>Démonstration</h1><p>demo/index.html, sans connexion</p></section>
+
+<section><h2>Limites, éthique et conclusion</h2><div class="deux">
+<div><h3>Limites</h3><ul><li>Un seul objet reconstruit</li><li>Qualité inconnue loin des trajets photographiés</li><li>Pas de maillage exploitable</li></ul></div>
+<div><h3>Éthique</h3><ul><li>Accord pour l'objet photographié</li><li>Ni visage, ni document, ni position GPS</li><li>Images de synthèse signalées</li></ul></div></div>
+<p class="bas">[[Équipe : la phrase de conclusion.]]</p></section>
