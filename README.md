@@ -3,7 +3,7 @@
 - **Partie A** : générer des chaises, tables et canapés sous forme de nuages de points.
 - **Partie B** : reconstruire un objet réel à partir de photos (COLMAP, Gaussian Splatting), puis réduire la taille du modèle.
 
-> **État au 31 décembre** : la partie A est entraînée et mesurée. La partie B fonctionne sur des **photos simulées** ; ses vrais résultats attendent nos photos et l'entraînement sur GPU. Tout ce qui se trouve dans un dossier `essai` est provisoire.
+> **État au 31 décembre** : la partie A est entraînée et mesurée. La partie B est entraînée et mesurée sur nos images. Il reste à livrer la page 3D des formes générées (`demo/formes_3d.html`).
 
 ## Équipe
 
@@ -28,6 +28,7 @@ npm install --prefix outils @playcanvas/splat-transform
 |---|---|---|
 | Préparer ModelNet10, entraîner la baseline et le VAE, mesurer | Colab, GPU T4 | `notebooks/03_modele_vae.ipynb` |
 | Figures de la partie A | PC | `python -m src.figures_partie_a` |
+| Tirer des images d'une vidéo | PC | `python -m src.extraire_video VIDEO --sortie DOSSIER` |
 | Contrôler les photos et trouver les caméras | PC | `notebooks/04a_colmap.ipynb` |
 | Entraîner, compresser, mesurer | Kaggle, GPU | `notebooks/04b_gaussian_splatting.ipynb` |
 | Tableaux et graphiques | PC | `notebooks/05_evaluation.ipynb` |
@@ -55,7 +56,16 @@ VRAM maximale du notebook : 1,25 Go.
 
 ### Partie B
 
-En attente des photos de l'équipe. L'essai sur photos simulées est dans `results/essai/partie_b/`.
+Un ours recouvert de roses en mousse : 95 images (5 photos, 90 images de vidéo), toutes placées par COLMAP. Entraînement avec gsplat 1.5.3 sur GPU T4, 7 000 étapes, 1,38 Go de VRAM. Mesures sur 12 vues jamais utilisées à l'entraînement.
+
+| Version | PSNR (dB) | SSIM | LPIPS | Images/s | Taille (Mo) | Gaussiennes |
+|---|---|---|---|---|---|---|
+| Original | 26,09 | 0,910 | 0,110 | 113 | 215,5 | 913 192 |
+| Élagué | 25,58 | 0,904 | 0,113 | 148 | 153,7 | 619 571 |
+| Léger | 24,58 | 0,894 | 0,124 | 154 | 64,4 | 619 571 |
+| Compressé | 24,56 | 0,894 | 0,125 | 169 | 8,4 | 619 571 |
+
+![Deux vues de test : vraie image, modèle original, modèle compressé](results/partie_b/comparaison.png)
 
 Les tableaux se trouvent dans `results/partie_a/metriques.csv` et `results/partie_b/metriques.csv`. Le rapport, les graphiques et les diapositives lisent ces deux fichiers.
 
@@ -66,7 +76,7 @@ Les tableaux se trouvent dans `results/partie_a/metriques.csv` et `results/parti
 | `notebooks/` | 03 : partie A ; 04a et 04b : partie B ; 05 : évaluation |
 | `src/`, `configs/`, `tests/` | Code, réglages, tests |
 | `data/` | Scripts et fiche des données (photos et scènes hors de Git) |
-| `results/`, `demo/` | Résultats et démo ; sous-dossiers `essai/` provisoires |
+| `results/`, `demo/` | Résultats, démo hors ligne et vidéo de secours (`demo/orbite.mp4`) |
 | `report/` | Textes (`sections/`), diapositives et PDF |
 | `docs/` | Licences, éthique, fiche des modèles, guide de prise de vue |
 

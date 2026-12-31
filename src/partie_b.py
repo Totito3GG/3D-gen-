@@ -198,6 +198,22 @@ def mesurer(versions, tests, bg, moteur, vram_go, sortie, lpips=True, tours=9):
     return lignes, modeles
 
 
+def cote_a_cote(fichier):
+    """Place les deux lignes d'une planche l'une a cote de l'autre si les images sont en hauteur."""
+    from PIL import Image
+    im = Image.open(fichier).convert("RGB")
+    W, H = im.size
+    if H <= W:
+        return
+    blanc = [y for y in range(H // 3, 2 * H // 3) if np.asarray(im.crop((0, y, W, y + 1))).min() > 250]
+    m = (blanc[0] + blanc[-1]) // 2 if blanc else H // 2
+    h = max(m, H - m)
+    sortie = Image.new("RGB", (2 * W, h), "white")
+    sortie.paste(im.crop((0, 0, W, m)), (0, h - m))
+    sortie.paste(im.crop((0, m, W, H)), (W, h - H + m))
+    sortie.save(fichier)
+
+
 @torch.no_grad()
 def figures(modeles, tests, bg, moteur, sortie, reference="Vraie photo (test)"):
     a, b = modeles["original"], modeles["compresse"]
@@ -225,6 +241,7 @@ def figures(modeles, tests, bg, moteur, sortie, reference="Vraie photo (test)"):
 
     m = len(ordre) // 2
     planche(ordre[m:m + 2], "comparaison", False)  # vues de qualite mediane, pas les meilleures
+    cote_a_cote(sortie / "comparaison.png")
     planche(ordre[:3], "echecs", True)
 
 

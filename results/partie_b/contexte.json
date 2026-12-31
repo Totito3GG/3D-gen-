@@ -1,0 +1,21 @@
+{
+  "essai": false,
+  "moteur": "simple_trainer (gsplat 1.5.3)",
+  "machine": "Tesla T4",
+  "resolution": "556 x 1000",
+  "vues_train": 83,
+  "vues_test": 12,
+  "etapes": 7000,
+  "colmap": {
+    "photos_placees": 95,
+    "photos_total": 95,
+    "par_source": {
+      "photo": 5,
+      "video": 90
+    },
+    "pourcentage": 100.0,
+    "modeles": 1,
+    "points_3d": 20564,
+    "erreur_reprojection_px": 0.5759921303725716
+  }
+}

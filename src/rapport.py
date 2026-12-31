@@ -28,7 +28,7 @@ CSS_RAPPORT = CSS_COMMUN + """
 body{font:11pt/1.42 Calibri,Carlito,sans-serif;color:#1c2321;margin:0}
 h1{font-size:17pt;margin:20pt 0 6pt;color:#14507f}h2{font-size:13pt;margin:13pt 0 4pt}h1,h2{break-after:avoid;line-height:1.2}
 p{margin:0 0 7pt;orphans:3;widows:3}li{margin-bottom:3pt}ul,ol{margin:0 0 8pt;padding-left:18pt}
-table{margin:4pt 0 4pt;font-size:10pt}table,figure{break-inside:avoid}figure{margin:8pt 0;text-align:center}figure img{max-height:70mm}
+table{margin:4pt 0 4pt;font-size:10pt}table,figure{break-inside:avoid}figure{margin:8pt 0;text-align:center}figure img{max-height:70mm}figure img[src$='echecs.png'][src*='partie_b']{max-height:128mm}
 figcaption,.leg{font-size:9.5pt;color:#4a5651;margin-bottom:9pt}.eq{text-align:center;font:italic 13pt Cambria,serif}
 .tete{border-bottom:2px solid #14507f;margin-bottom:6pt;padding-bottom:8pt}.tete b{font-size:23pt;line-height:1.15;display:block;color:#14507f}
 .refs{font-size:9.5pt}.refs p{margin-bottom:3pt}.essai{background:#fff1cf;border:1px solid #d9a400;padding:6pt 9pt;font-weight:600}"""

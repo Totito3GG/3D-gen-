@@ -1,3 +1,3 @@
 # Démo
 
-Visionneuse 3D et courte vidéo. Si la visionneuse HTML est trop lourde pour GitHub, mettre un lien ici.
+Ouvrir `index.html` dans Edge ou Chrome, sans connexion. `scene_3d.html` : l'ours en 3D. `orbite.mp4` : vidéo de secours, un tour complet. `formes_3d.html` (partie A) : à livrer.

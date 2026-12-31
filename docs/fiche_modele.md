@@ -19,7 +19,7 @@
 |---|---|
 | Usage prévu | Visualiser un objet photographié, dans un cadre d'enseignement |
 | Usages exclus | Mesure précise, impression 3D, preuve |
-| Données | 60 à 80 photos d'un seul objet ; une sur huit réservée au test |
+| Données | 95 images d'un seul objet (5 photos, 90 images de vidéo) ; une sur huit réservée au test |
 | Moteur principal | `simple_trainer.py` de gsplat 1.5.3, 7 000 étapes |
 | Moteur de secours | `src/train_gs.py` : même principe, densification simplifiée, couleur fixe |
 | Réglages | `configs/gs_photos.json`, graine 42 |

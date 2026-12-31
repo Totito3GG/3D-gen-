@@ -50,7 +50,7 @@ La version compressée est **{{b.compresse.gain_taille|.1f}} fois plus petite** 
 
 ![Figure 7. Deux vues de test de qualité médiane.]({{dir_b}}/comparaison.png)
 
-[[Personne 2 : 3 à 5 phrases d'interprétation. Quelle étape fait gagner le plus de place ? Où voit-on une perte sur la figure 7 ?]]
+Le format SOG apporte la plus forte réduction : le fichier léger de {{b.leger.taille_mo|.1f}} Mo tombe à {{b.compresse.taille_mo|.1f}} Mo, presque sans perte de PSNR. C'est la simplification des couleurs qui coûte le plus en qualité, car le modèle rend moins bien les changements de teinte selon l'angle de vue. L'élagage retire environ un tiers des gaussiennes et accélère l'affichage. Sur la figure 7, les roses et les textes restent lisibles après compression, et les différences sont difficiles à voir à l'œil nu.
 
 ## 4.5 Échecs
 
@@ -58,4 +58,6 @@ La figure 8 montre les trois vues de test les moins bien rendues. La dernière c
 
 ![Figure 8. Les trois moins bonnes vues de test.]({{dir_b}}/echecs.png)
 
-[[Personne 2 : expliquer ces trois cas (zone peu photographiée, reflet, bord fin, tache flottante...).]]
+La vue 1 est la moins bonne : l'ours est bien rendu, mais l'arrière-plan et le bord des feuilles, peu filmés sous cet angle, forment des taches. Dans les vues 4 et 5, l'erreur se concentre sur quelques feuilles, dont le texte est flou ou décalé, alors que l'ours est correct. L'explication la plus probable est qu'une feuille a légèrement glissé entre les deux vidéos.
+
+La démo et la vidéo n'affichent que l'objet et son support, avec la version légère. Les mesures ci-dessus portent sur la scène entière.

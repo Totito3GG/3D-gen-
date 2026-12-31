@@ -3,7 +3,7 @@
 
 <section><h2>Deux façons d'obtenir de la 3D</h2><div class="deux">
 <div><h3>A. Inventer</h3><p>Apprendre à partir d'exemples, puis créer de nouvelles chaises, tables et canapés.</p><img class="vig" src="{{img_a}}"></div>
-<div><h3>B. Reproduire</h3><p>Partir d'images d'un objet réel et reconstruire une scène que l'on peut parcourir.</p><img class="vig" src="{{dir_b}}/comparaison.png"></div></div>
+<div><h3>B. Reproduire</h3><p>Partir d'images d'un objet réel et reconstruire une scène que l'on peut parcourir.</p><img class="vig" src="{{dir_b}}/apercu.png"></div></div>
 <p class="bas">Contraintes : moins de 12 Go de mémoire GPU, expériences refaisables.</p></section>
 
 <section><h2>Partie A : la méthode</h2><div class="deux"><div><ul><li>Chaque objet : 1 024 points, 3 classes de ModelNet10</li><li>VAE conditionnel : on choisit la classe, on tire un vecteur au hasard, on décode</li><li>Baseline : même réseau sans terme KL, puis tirage gaussien par classe</li><li>200 époques, mêmes réglages, mêmes objets de test</li></ul></div><img src="{{dir_a}}/courbes_entrainement.png"></div></section>

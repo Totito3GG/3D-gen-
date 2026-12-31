@@ -9,7 +9,7 @@ Vérifié le 30 décembre 2026 dans les dépôts ou paquets officiels.
 | gsplat 1.5.3 | https://github.com/nerfstudio-project/gsplat | Apache 2.0 |
 | splat-transform 3.13.1 (et sa visionneuse) | https://github.com/playcanvas/splat-transform | MIT |
 | Brush (solution de secours, non utilisée) | https://github.com/ArthurBrussee/brush | Apache 2.0 |
-| Photos | Équipe | À compléter : auteur, date, propriétaire de l'objet |
+| Photos | Équipe | Prises par l'équipe le 31 décembre 2026 ; l'objet appartient à un membre de l'équipe |
 | Photos simulées | `src/photos_essai.py` | Code du projet, servent seulement aux essais |
 
 Les références des articles sont à la fin du rapport.
