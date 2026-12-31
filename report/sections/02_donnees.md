@@ -8,18 +8,20 @@ Nous gardons au plus 550 objets par classe pour l'entraînement : 550 chaises, 3
 
 ## 2.2 Nos photographies
 
-L'objet photographié est {{e.objet}}. Il a été choisi parce qu'il est immobile, mat et riche en détails : les surfaces brillantes, transparentes ou unies trompent la recherche de points communs entre les images. Les photos ont été prises avec {{e.telephone}}, en trois tours, à hauteur basse, moyenne et haute. C'est le photographe qui tourne, jamais l'objet.
+L'objet photographié est {{e.objet}}. Il a été choisi parce qu'il est immobile, mat et riche en détails : les surfaces brillantes, transparentes ou unies trompent la recherche de points communs entre les images. Il est posé sur des feuilles imprimées, qui donnent à COLMAP des repères au sol. Les images ont été prises avec {{e.telephone}}. C'est le photographe qui tourne, jamais l'objet.
 
-Un script contrôle ensuite chaque photo. Il compare la netteté et la luminosité à la médiane de la série, signale les images douteuses, réduit leur taille et supprime les métadonnées, dont la position GPS.
+Le jeu réunit {{c.colmap.par_source.photo}} photos (1 200 × 1 600 pixels) et {{c.colmap.par_source.video}} images tirées de deux courtes vidéos du même objet (464 × 832 pixels). Chaque vidéo est découpée en tranches de même durée et un script garde l'image la plus nette de chaque tranche. Les vidéos ont été compressées par la messagerie qui a servi à les transférer : elles sont donc moins détaillées que les photos.
+
+Après COLMAP, toutes les images sont recadrées et ramenées à une même caméra. Les fichiers utilisés ne contiennent pas de position GPS.
 
 | Mesure | Valeur |
 |---|---|
-| Photos fournies à COLMAP | {{c.colmap.photos_total}} |
-| Photos placées | {{c.colmap.photos_placees}} ({{c.colmap.pourcentage|.0f}} %) |
+| Images fournies à COLMAP | {{c.colmap.photos_total}} |
+| Images placées | {{c.colmap.photos_placees}} ({{c.colmap.pourcentage|.0f}} %) |
 | Vues d'entraînement | {{c.vues_train}} |
 | Vues de test | {{c.vues_test}} |
 | Résolution des mesures | {{c.resolution}} pixels |
 
 Tableau 1. Données de la partie B.
 
-Une photo sur huit est réservée au test. Ces photos servent à estimer la position des caméras avec COLMAP, mais jamais à entraîner les gaussiennes.
+Une image sur huit est réservée au test. Ces images servent à estimer la position des caméras avec COLMAP, mais jamais à entraîner les gaussiennes.

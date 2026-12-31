@@ -3,7 +3,8 @@
 ## 5.1 Limites
 
 - **Un seul objet.** Les mesures de la partie B portent sur une scène et {{c.vues_test}} vues de test. Elles ne permettent pas de conclure pour tous les objets.
-- **Vues proches.** Les vues de test se trouvent sur les mêmes tours que les vues d'entraînement. Loin de ces trajets, par exemple sous l'objet, la qualité est inconnue et probablement plus faible.
+- **Images modestes.** La plupart viennent de vidéos compressées, et certaines zones de l'objet sont moins filmées que d'autres.
+- **Vues proches.** Les vues de test se trouvent sur les mêmes trajets que les vues d'entraînement, parfois à une fraction de seconde d'elles : les scores sont donc optimistes. Loin de ces trajets, par exemple sous l'objet, la qualité est inconnue et probablement plus faible.
 - **Pas de surface.** Les gaussiennes donnent de belles images, mais pas un maillage propre à imprimer ou à mesurer.
 - **Vitesse relative.** Les images par seconde dépendent de la machine et de la résolution. Seule la comparaison entre nos versions a un sens.
 - **Peu de classes.** Le générateur de la partie A ne connaît que trois types de meubles.

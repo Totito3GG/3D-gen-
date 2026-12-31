@@ -4,7 +4,7 @@
 
 Pour reconstruire une scène, il faut savoir d'où chaque photo a été prise. COLMAP [2] le déduit des images seules. Il repère des points caractéristiques dans chaque photo, les associe d'une photo à l'autre, puis calcule en même temps la position des caméras et celle des points dans l'espace. Il produit aussi un nuage de points épars, qui sert de départ à l'étape suivante.
 
-COLMAP a placé **{{c.colmap.photos_placees}} photos sur {{c.colmap.photos_total}}**, avec une erreur de reprojection moyenne de {{c.colmap.erreur_reprojection_px|.2f}} pixel et {{c.colmap.points_3d}} points 3D. Notre seuil pour continuer était de 90 % de photos placées. La figure 5 montre les positions retrouvées.
+COLMAP a placé **{{c.colmap.photos_placees}} images sur {{c.colmap.photos_total}}**, avec une erreur de reprojection moyenne de {{c.colmap.erreur_reprojection_px|.2f}} pixel et {{c.colmap.points_3d}} points 3D. Notre seuil pour continuer était de 90 % d'images placées. La figure 5 montre les positions retrouvées.
 
 ![Figure 5. Positions des caméras retrouvées par COLMAP.]({{dir_b}}/cameras.png)
 
