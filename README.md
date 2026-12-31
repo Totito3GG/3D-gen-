@@ -11,7 +11,7 @@
 |---|---|---|
 | Personne 1 | @Totito3GG | Partie A : notebook 03 (données, baseline et VAE) |
 | Personne 2 | @ayakhama3 | Partie B : notebooks 04a et 04b |
-| Personne 3 | @ayakhama3 | Notebook 05, démo, documentation, rapport |
+| Personne 3 | Ghita El Idrissi | Notebook 05, démo, documentation, rapport |
 
 ## Installation (Windows, Python 3.10 ou plus, Node.js 22 ou plus)
 
