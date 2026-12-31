@@ -65,7 +65,7 @@ def render_gsplat(g, R, t, K, W, H, bg, color):
     view = torch.eye(4, device=R.device)
     view[:3, :3], view[:3, 3] = R, t
     img, _, _ = rasterization(g["xyz"], g["rot"], g["scale"].exp(), torch.sigmoid(g["opacity"]), color,
-                              view[None], K[None], W, H, near_plane=.05, packed=True,
+                              view[None], K[None], W, H, near_plane=.05, packed=False,  # packed=True refuse un fond dans gsplat 1.5.3
                               backgrounds=torch.full((1, 3), float(bg), device=R.device))
     return img[0]
 
