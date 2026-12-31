@@ -2,6 +2,11 @@
 data/raw/
 data/processed/
 data/photos/
+data/photos_brutes/
+data/colmap/
+data/scene/
+data/essai_*/
+checkpoints/
 *.ply
 *.sog
 *.splat
@@ -11,10 +16,11 @@ data/photos/
 *.npz
 *.zip
 
-# Python
+# Python et outils
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+outils/
 
 # Système
 .DS_Store

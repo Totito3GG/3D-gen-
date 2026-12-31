@@ -1,5 +1,5 @@
-# Partie B : valeurs de départ, à ajuster
-max_image_size: 1600
+# Partie B : résumé. Les réglages lus par le code sont dans gs_photos.json
+max_image_size: 1000
 test_every: 8        # 1 photo sur 8 gardée pour le test
 iterations: 7000     # passer à 30000 si le temps GPU le permet
 sh_degree: 3

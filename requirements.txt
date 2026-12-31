@@ -1,10 +1,14 @@
-numpy
-scipy
-matplotlib
-trimesh
-pyyaml
-tqdm
-torch
+numpy>=1.24
+torch>=2.1
 torchvision
+torchmetrics
 lpips
-scikit-image
+pillow>=10
+matplotlib>=3.7
+pandas
+trimesh   # partie A
+mistune>=3
+pycolmap>=4.0
+imageio-ffmpeg
+jupyter
+# GPU (Kaggle) : installes par le notebook 04b (gsplat==1.5.3, nodejs-wheel)

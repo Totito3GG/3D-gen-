@@ -1,0 +1,5 @@
+{
+  "name": "gs_photos", "scene": "data/scene", "size": 1000, "test_every": 8, "seed": 42,
+  "backend": "gsplat", "init_points": 100000, "max_gaussians": 400000, "steps": 7000, "densify_every": 200, "densify_until": 4500,
+  "lr_xyz": 0.0005, "ssim_weight": 0.2, "background": 0.0, "compress": {"keep": [1.0]}
+}

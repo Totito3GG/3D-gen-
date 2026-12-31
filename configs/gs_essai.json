@@ -1,0 +1,5 @@
+{
+  "name": "gs_essai", "scene": "data/essai_scene", "size": 96, "test_every": 8, "seed": 42,
+  "backend": "torch", "init_points": 2000, "max_gaussians": 4000, "steps": 700, "densify_every": 100, "densify_until": 500,
+  "lr_xyz": 0.003, "ssim_weight": 0.2, "background": 1.0, "compress": {"keep": [1.0]}
+}
