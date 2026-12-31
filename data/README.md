@@ -1,8 +1,11 @@
 # Fiche des données
 
-Ne pas déposer les données ici : elles sont ignorées par Git. Ajouter le script de téléchargement dans ce dossier.
-
-| Jeu | Contenu | Source | Licence |
+| Jeu | Usage | Format | Obtention |
 |---|---|---|---|
-| ModelNet10 | 3 classes, 2 000 objets maximum | À compléter | À vérifier |
-| Photos de l'équipe | 50 à 100 photos d'un objet | Équipe | À choisir |
+| ModelNet10 | Résultats A : 1 492 objets d'entraînement, 300 de test | chair, table, sofa ; 1 024 points | site officiel, notebook 03 |
+| Photos simulées | Essai B | 48 vues 640 × 480 | `python -m src.photos_essai` |
+| Photos de l'équipe | Résultats finaux B | 60 à 80 JPG dans `photos_brutes/` | `docs/guide_prise_de_vue.md` |
+
+Chaque forme est centrée et ramenée dans la sphère unité. Les découpages train/test de ModelNet10 sont conservés. Pour les photos, une vue sur huit est réservée au test.
+
+Les données ne sont pas versionnées (voir `.gitignore`).

@@ -1,57 +1,73 @@
-# Projet 6 : Génération et reconstruction 3D
+# Projet 6 : génération et reconstruction 3D
 
-Génération de formes 3D simples (nuages de points) et reconstruction d'un objet réel photographié au smartphone avec Gaussian Splatting.
+- **Partie A** : générer des chaises, tables et canapés sous forme de nuages de points.
+- **Partie B** : reconstruire un objet réel à partir de photos (COLMAP, Gaussian Splatting), puis réduire la taille du modèle.
+
+> **État au 31 décembre** : la partie A est entraînée et mesurée. La partie B fonctionne sur des **photos simulées** ; ses vrais résultats attendent nos photos et l'entraînement sur GPU. Tout ce qui se trouve dans un dossier `essai` est provisoire.
 
 ## Équipe
 
-| Membre | Rôle | GitHub |
+| Rôle | GitHub | Travail |
 |---|---|---|
-| À compléter | Partie A : génération 3D | @ |
-| À compléter | Partie B : reconstruction et compression | @ |
-| À compléter | Dépôt, démo, rapport et soutenance | @ |
+| Personne 1 | @Totito3GG | Partie A : notebook 03 (données, baseline et VAE) |
+| Personne 2 | @ayakhama3 | Partie B : notebooks 04a et 04b |
+| Personne 3 | @ayakhama3 | Notebook 05, démo, documentation, rapport |
 
-## Objectifs
+## Installation (Windows, Python 3.10 ou plus, Node.js 22 ou plus)
 
-- **Partie A** : générer des chaises, tables et canapés (ModelNet10, 1 024 points) avec un VAE conditionnel.
-- **Partie B** : reconstruire un objet à partir de 50 à 100 photos, puis réduire la taille du modèle et mesurer la vitesse.
-
-## Installation
-
-```bash
-pip install -r requirements.txt
 ```
-
-Les notebooks sont prévus pour Google Colab ou Kaggle, avec 12 Go de VRAM maximum.
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+npm install --prefix outils @playcanvas/splat-transform
+```
 
 ## Lancement
 
-À compléter : ordre des notebooks et commande de la démo.
+| Étape | Où | Commande ou notebook |
+|---|---|---|
+| Préparer ModelNet10, entraîner la baseline et le VAE, mesurer | Colab, GPU T4 | `notebooks/03_modele_vae.ipynb` |
+| Figures de la partie A | PC | `python -m src.figures_partie_a` |
+| Contrôler les photos et trouver les caméras | PC | `notebooks/04a_colmap.ipynb` |
+| Entraîner, compresser, mesurer | Kaggle, GPU | `notebooks/04b_gaussian_splatting.ipynb` |
+| Tableaux et graphiques | PC | `notebooks/05_evaluation.ipynb` |
+| Contrôler la livraison de la partie A | PC | `python -m src.verifier_partie_a` |
+| Page de démo | PC | `python -m src.build_demo`, puis ouvrir `demo/index.html` |
+| Rapport et diapositives en PDF | PC (Edge ou Chrome) | `python -m src.rapport` |
+| Tests | PC | `python -m unittest discover tests` |
 
-| Notebook | Contenu |
-|---|---|
-| `01_donnees` | Préparation de ModelNet10 et des photos |
-| `02_baseline` | Méthode simple de comparaison |
-| `03_modele_vae` | Partie A : entraînement et génération |
-| `04_gaussian_splatting` | Partie B : COLMAP, entraînement, compression |
-| `05_evaluation` | Mesures et figures |
-| `06_demo` | Démonstration |
+Le notebook 04a crée `projet6_kaggle.zip`, à déposer comme Dataset **privé** sur Kaggle. Le notebook 04b renvoie `livrables_b.zip`, à décompresser à la racine du projet.
+
+Le rapport s'appelle `rapport_essai.pdf` tant qu'un vrai résultat ou un texte manque, puis `rapport_final.pdf`.
 
 ## Résultats
 
-À remplir uniquement avec des valeurs mesurées.
+### Partie A (GPU T4, moyenne des trois classes)
 
-### Partie A
-
-| Méthode | Chamfer (reconstruction) | Couverture | Diversité | VRAM max |
+| Méthode | Chamfer × 1000 (bas = mieux) | Couverture (haut = mieux) | MMD × 1000 (bas = mieux) | Diversité × 1000 |
 |---|---|---|---|---|
-| Baseline | | | | |
-| VAE conditionnel | | | | |
+| Baseline | 5,12 | 0,387 | 8,58 | 15,22 |
+| VAE conditionnel | 5,80 | 0,407 | 7,94 | 12,72 |
+
+VRAM maximale du notebook : 1,25 Go.
+
+![Formes générées : baseline à gauche, VAE à droite](results/partie_a/formes_generees.png)
 
 ### Partie B
 
-| Version | PSNR | SSIM | LPIPS | FPS | Taille (Mo) |
-|---|---|---|---|---|---|
-| Modèle original | | | | | |
-| Modèle compressé | | | | | |
+En attente des photos de l'équipe. L'essai sur photos simulées est dans `results/essai/partie_b/`.
 
-GPU utilisé pour les mesures : à compléter.
+Les tableaux se trouvent dans `results/partie_a/metriques.csv` et `results/partie_b/metriques.csv`. Le rapport, les graphiques et les diapositives lisent ces deux fichiers.
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `notebooks/` | 03 : partie A ; 04a et 04b : partie B ; 05 : évaluation |
+| `src/`, `configs/`, `tests/` | Code, réglages, tests |
+| `data/` | Scripts et fiche des données (photos et scènes hors de Git) |
+| `results/`, `demo/` | Résultats et démo ; sous-dossiers `essai/` provisoires |
+| `report/` | Textes (`sections/`), diapositives et PDF |
+| `docs/` | Licences, éthique, fiche des modèles, guide de prise de vue |
+
+Suivi : `TACHES.md`.
