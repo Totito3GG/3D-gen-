@@ -25,3 +25,6 @@ outils/
 # Système
 .DS_Store
 Thumbs.db
+
+# Objets créés avec l'application (photos personnelles)
+objets/

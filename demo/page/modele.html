@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventer une chaise, reproduire un ours | Projet 6</title>
+<meta name="description" content="Un modèle qui invente des meubles en 3D, et un ours reconstruit à partir d'images de téléphone.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="page/style.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="menu">
+  <a class="marque" href="#accueil">Projet 6</a>
+  <nav aria-label="Menu principal">
+    <a href="#creer">Créer</a><a href="#galerie">Galerie</a><a href="#meubles">Meubles</a><a href="#resultats">Résultats</a>
+  </nav>
+</header>
+
+<main id="contenu">
+<section class="accueil" id="accueil">
+  <div class="film"><video id="film" src="orbite.mp4#t=2.5" poster="page/ours.jpg" muted loop playsinline preload="auto" aria-label="L'ours reconstruit, vu en tournant autour de lui"></video></div>
+  <div class="accroche">
+    <h1>Inventer une chaise, reproduire un ours</h1>
+    <p>Déposez les photos d'un objet : il devient une scène 3D que l'on explore. Notre modèle invente aussi des chaises, des tables et des canapés.</p>
+    <div class="actions"><a class="bouton rose" href="#creer">Créer un objet 3D</a><button class="bouton contour" data-scene="scene_3d.html" data-nom="Ours">Explorer l'ours</button></div>
+  </div>
+  <p class="mention"><button id="pause" type="button">Mettre en pause</button><span>Images calculées, pas des photographies</span></p>
+</section>
+
+<section class="creer" id="creer" aria-labelledby="t-creer">
+  <div class="conseils">
+    <h2 id="t-creer">Vos photos, en 3D</h2>
+    <ul>
+      <li><b>50 à 100 photos</b> en JPG, ou une vidéo d'au moins 20 secondes.</li>
+      <li><b>Tournez autour</b> de l'objet, à deux ou trois hauteurs. Lui ne bouge pas.</li>
+      <li><b>Un objet mat et détaillé</b>, posé sur un journal. Évitez le verre et le métal brillant.</li>
+    </ul>
+    <p class="legende">Les photos restent sur cet ordinateur.</p>
+  </div>
+  <div class="atelier">
+    <div id="hors-ligne" class="avis" hidden>
+      <p><b>L'envoi de photos demande l'application.</b> Dans le dossier du projet, double-cliquez sur <b>Lancer.bat</b>, puis :</p>
+      <a class="bouton encre" href="http://localhost:8006/demo/index.html#creer">Ouvrir l'application</a>
+      <p id="detection" aria-live="polite"></p>
+    </div>
+    <form id="envoi" hidden>
+      <label class="champ"><span>Nom de l'objet</span><input name="nom" maxlength="60" required autocomplete="off" placeholder="Ma chaussure"></label>
+      <label class="depot" id="depot"><input type="file" id="fichiers" multiple accept=".jpg,.jpeg,.png,.mp4,.mov,.m4v,.mkv,.webm,.avi"><b>Déposez vos photos ou une vidéo</b><span id="choisis">ou cliquez pour les choisir</span></label>
+      <fieldset><legend>Qualité</legend>
+        <label><input type="radio" name="qualite" value="rapide"> Essai rapide</label>
+        <label><input type="radio" name="qualite" value="normale" checked> Normale, plus longue</label>
+      </fieldset>
+      <button class="bouton rose" type="submit">Créer l'objet 3D</button>
+      <p class="erreur" id="erreur-envoi" role="alert"></p>
+    </form>
+    <div id="suivi" hidden>
+      <h3 id="suivi-nom"></h3>
+      <ol class="avance"><li>Images nettes</li><li>Position des caméras</li><li>Entraînement des gaussiennes</li><li>Page 3D</li></ol>
+      <progress id="barre" max="1" value="0" aria-label="Progression de l'étape"></progress>
+      <p id="suivi-detail" aria-live="polite"></p>
+      <p class="erreur" id="erreur-suivi" role="alert"></p>
+      <div class="actions" id="suivi-actions"></div>
+    </div>
+  </div>
+</section>
+
+<section class="galerie" id="galerie" aria-labelledby="t-gal">
+  <h2 id="t-gal">Les objets déjà créés</h2>
+  <div class="objets" id="objets">
+    <article class="objet">
+      <button class="vignette" data-scene="scene_3d.html" data-nom="Ours"><img src="page/ours.jpg" alt=""><span>Explorer en 3D</span></button>
+      <h3>Ours en roses</h3>
+      <dl><div><dt>Images</dt><dd>{{images}}</dd></div><div><dt>PSNR</dt><dd>{{psnr_fin}} dB</dd></div><div><dt>SSIM</dt><dd>{{ssim_fin}}</dd></div><div><dt>Gaussiennes</dt><dd>{{gaussiennes_fin}}</dd></div><div><dt>Taille</dt><dd>{{taille_fin}} Mo</dd></div></dl>
+    </article>
+  </div>
+  <p class="legende">PSNR et SSIM comparent le rendu à des images jamais utilisées à l'entraînement : plus haut, c'est mieux. Ils portent sur la scène entière. Chaque objet a ses propres images, donc deux objets ne se comparent pas directement.</p>
+</section>
+
+<section class="meubles" id="meubles" aria-labelledby="t-meubles">
+  <div class="texte">
+    <h2 id="t-meubles">Un meuble différent à chaque fois</h2>
+    <p>Le modèle a étudié des chaises, des tables et des canapés. Il part de 128 nombres tirés au hasard et les transforme en 1&nbsp;024 points.</p>
+    <div class="avec-modele">
+      <div class="choix" role="group" aria-label="Type de meuble"><button data-classe="0" aria-pressed="true">Chaise</button><button data-classe="1" aria-pressed="false">Table</button><button data-classe="2" aria-pressed="false">Canapé</button></div>
+      <button class="bouton encre" data-generer>Générer</button>
+      <label class="glisse"><span>Revenir vers la forme précédente</span><input type="range" min="0" max="100" value="100" disabled></label>
+    </div>
+    <p class="etat" data-etat aria-live="polite"></p>
+  </div>
+  <div class="plateau">
+    <img class="sans-modele" src="page/formes_vae.png" alt="Douze meubles générés par le modèle : quatre chaises, quatre tables et quatre canapés">
+    <canvas class="avec-modele" tabindex="0" role="img" aria-label="Meuble généré, en nuage de points. Glisser ou utiliser les flèches pour tourner."></canvas>
+  </div>
+</section>
+
+<section class="ours" id="ours" aria-labelledby="t-ours">
+  <h2 id="t-ours">Comment l'ours est devenu 3D</h2>
+  <ol class="etapes">
+    <li><b>{{images}} images</b><span>{{photos}} photos et {{videos}} images tirées de deux vidéos, tout autour de l'ours.</span></li>
+    <li><b>{{placees}} caméras</b><span>COLMAP retrouve d'où chaque image a été prise.</span></li>
+    <li><b>{{gaussiennes}} gaussiennes</b><span>De petites taches 3D, ajustées jusqu'à ressembler aux images.</span></li>
+    <li><b>{{taille_fin}} Mo</b><span>Le fichier devient {{gain}} fois plus petit après compression.</span></li>
+  </ol>
+  <button class="bouton rose" data-scene="scene_3d.html" data-nom="Ours">Explorer l'ours en 3D</button>
+</section>
+
+<section class="resultats" id="resultats" aria-labelledby="t-res">
+  <h2 id="t-res">Ce que nous avons mesuré</h2>
+  <div class="mesure">
+    <div><h3>Générer des meubles</h3><p>Sans le terme KL, la baseline reconstruit mieux. Le VAE génère des formes un peu plus proches des vrais meubles, mais moins variées.</p></div>
+    <div class="defile">{{table_a}}<p class="legende">Moyenne des trois classes, 100 objets de test par classe. Un seul entraînement par méthode : l'écart de couverture est trop faible pour conclure.</p></div>
+  </div>
+  <div class="mesure">
+    <div><h3>Réduire la scène de l'ours</h3><p>Le fichier passe de {{taille_debut}} à {{taille_fin}} Mo et perd {{perte}} dB de PSNR. La plus grande part de la perte vient de la simplification des couleurs.</p></div>
+    <div class="defile">{{table_b}}<p class="legende">Mesures sur {{vues_test}} vues jamais utilisées à l'entraînement. Léger et compressé ont le même nombre de gaussiennes : leur écart de vitesse vient probablement de la mesure.</p></div>
+  </div>
+  <div class="mesure">
+    <div><h3>Ce qui ne marche pas encore</h3>
+      <ul><li>Les pieds fins comptent peu de points, et le modèle les disperse.</li><li>Le modèle ne connaît que trois types de meubles.</li><li>Loin des trajets filmés, la qualité de l'ours est inconnue.</li><li>Les vues de test sont proches des vues d'entraînement : les scores sont optimistes.</li></ul></div>
+    <img src="../results/partie_a/echecs.png" alt="Trois échecs : une chaise aux pieds dispersés, une table presque sans pieds, un canapé aux parties mêlées" loading="lazy">
+  </div>
+</section>
+
+<section class="equipe" id="equipe" aria-labelledby="t-eq">
+  <h2 id="t-eq">L'équipe</h2>
+  <ul>
+    <li><b>{{personne_1}}</b></li>
+    <li><b>{{personne_2}}</b></li>
+    <li><b>{{personne_3}}</b></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Projet 6, IA générative visuelle, EMSI.<br>Soutenance du 2 janvier 2027.</p>
+  <p class="liens"><a href="../report/rapport_final.pdf">Rapport</a><a href="../report/diapositives.pdf">Diapositives</a><a href="{{depot}}">Code sur GitHub</a><a href="{{depot}}/blob/main/docs/licences.md">Licences</a></p>
+  <p>Réalisé avec ModelNet10, COLMAP, gsplat et splat-transform. Police Archivo, licence OFL. L'arrière-plan privé de la scène a été retiré.</p>
+</footer>
+
+<dialog id="scene" aria-label="Scène 3D">
+  <div class="barre-scene"><span><b id="scene-nom"></b> Glisser pour tourner, molette pour s'approcher</span><button class="bouton clair" data-fermer>Fermer</button></div>
+  <div class="cadre"></div>
+</dialog>
+
+<script src="page/visionneuse.js"></script>
+<script src="page/atelier.js"></script>
+<script>
+(function () {
+  var film = document.getElementById("film"), pause = document.getElementById("pause"), boite = document.getElementById("scene"), cadre = boite.querySelector(".cadre"), jouait = false;
+  function etat() { pause.textContent = film.paused ? "Lancer la vidéo" : "Mettre en pause"; }
+  film.addEventListener("play", etat); film.addEventListener("pause", etat);
+  pause.addEventListener("click", function () { film.paused ? film.play() : film.pause(); });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) film.play().catch(etat); else etat();
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-scene]");
+    if (!b) return;
+    var f = document.createElement("iframe");
+    f.src = b.dataset.scene; f.title = b.dataset.nom + " en 3D"; f.allow = "fullscreen";
+    document.getElementById("scene-nom").textContent = b.dataset.nom;
+    jouait = !film.paused; film.pause(); cadre.replaceChildren(f); boite.showModal();
+  });
+  boite.querySelector("[data-fermer]").addEventListener("click", function () { boite.close(); });
+  boite.addEventListener("close", function () { cadre.replaceChildren(); if (jouait) film.play(); });
+  chargerModele(document.getElementById("meubles"), "vae.js");
+})();
+</script>
+</body>
+</html>

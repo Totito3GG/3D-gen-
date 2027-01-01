@@ -33,6 +33,8 @@ npm install --prefix outils @playcanvas/splat-transform
 | Entraîner, compresser, mesurer | Kaggle, GPU | `notebooks/04b_gaussian_splatting.ipynb` |
 | Tableaux et graphiques | PC | `notebooks/05_evaluation.ipynb` |
 | Contrôler la livraison de la partie A | PC | `python -m src.verifier_partie_a` |
+| Application : photos ou vidéo vers objet 3D, galerie et mesures | PC Windows, GPU récent | double-clic sur `Lancer.bat` |
+| Générateur de meubles du site (demande `checkpoints/vae.pt`) | PC | `python -m src.formes_web` |
 | Page de démo | PC | `python -m src.build_demo`, puis ouvrir `demo/index.html` |
 | Rapport et diapositives en PDF | PC (Edge ou Chrome) | `python -m src.rapport` |
 | Tests | PC | `python -m unittest discover tests` |
