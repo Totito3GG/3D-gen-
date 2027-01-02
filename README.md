@@ -13,6 +13,8 @@
 | Personne 2 | @ayakhama3 | Partie B : notebooks 04a et 04b |
 | Personne 3 | Ghita El Idrissi | Notebook 05, démo, documentation, rapport |
 
+Un assistant d'IA (Claude) a aidé l'équipe pour le code et la rédaction.
+
 ## Installation (Windows, Python 3.10 ou plus, Node.js 22 ou plus)
 
 ```
